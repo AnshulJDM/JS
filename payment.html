@@ -1,0 +1,396 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <style>
+        
+        body{
+            background-color:gray;
+        }
+
+        .payment-container {
+            max-width: 500px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .form-row .form-group {
+            flex-basis: 48%;
+        }
+
+        .btn-payment {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease-in-out;
+        }
+        input:focus {
+            border-color: #28a745;
+            outline: none;
+            box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+            }
+
+            .form-row .form-group {
+                flex-basis: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="payment-container">
+        <h2>Payment Details</h2>
+        <form id="paymentForm">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cardNumber">Card Number</label>
+                <input type="text" id="cardNumber" name="cardNumber" placeholder="Eg. 1234 5678 9101 1121" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="expiryDate">Expiry Date</label>
+                    <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cvv">CVV</label>
+                    <input type="text" id="cvv" name="cvv" placeholder="Eg. 123" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Delivery Address</label>
+                <input type="text" id="address" name="address" placeholder="Eg. 1234 Main St" required>
+            </div>
+
+            <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" placeholder="Eg. New York" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="state">State</label>
+                    <input type="text" id="state" name="state" placeholder="Your State" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="zip">Zip Code</label>
+                    <input type="text" id="zip" name="zip" placeholder="You Zip Code" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-payment">Proceed to Payment</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('paymentForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            alert('Payment successfully completed!');
+            localStorage.removeItem('cart');
+            window.location.href = 'cart.html';
+        });
+    </script>
+</body>
+
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #28a745, #20c997, #17a2b8);
+      background-size: 300% 300%;
+      animation: gradientMove 10s infinite alternate;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: left; }
+      100% { background-position: right; }
+    }
+
+    .payment-container {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 30px 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      animation: fadeUp 0.6s ease;
+    }
+
+    @keyframes fadeUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #28a745;
+      font-size: 26px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+      border-color: #28a745;
+      box-shadow: 0 0 8px rgba(40, 167, 69, 0.4);
+      outline: none;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .btn-payment {
+      width: 100%;
+      padding: 14px;
+      background: #28a745;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .btn-payment:hover {
+      background: #218838;
+      transform: scale(1.02);
+    }
+
+    .error-message {
+      font-size: 13px;
+      color: #dc3545;
+      margin-top: 5px;
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="payment-container">
+    <h2>💳 Payment Details</h2>
+    <form id="paymentForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Your Name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="cardNumber">Card Number</label>
+        <input type="text" id="cardNumber" maxlength="19" placeholder="1234 5678 9012 3456" required>
+        <span id="cardError" class="error-message">Invalid card number</span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="expiryDate">Expiry Date</label>
+          <input type="text" id="expiryDate" maxlength="5" placeholder="MM/YY" required>
+          <span id="expiryError" class="error-message">Invalid expiry date</span>
+        </div>
+
+        <div class="form-group">
+          <label for="cvv">CVV</label>
+          <input type="text" id="cvv" maxlength="4" placeholder="123" required>
+          <span id="cvvError" class="error-message">Invalid CVV</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Delivery Address</label>
+        <input type="text" id="address" placeholder="1234 Main St" required>
+      </div>
+
+      <div class="form-group">
+        <label for="city">City</label>
+        <input type="text" id="city" placeholder="New York" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="state">State</label>
+          <input type="text" id="state" placeholder="Your State" required>
+        </div>
+
+        <div class="form-group">
+          <label for="zip">Zip Code</label>
+          <input type="text" id="zip" placeholder="123456" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-payment">Proceed to Payment</button>
+    </form>
+  </div>
+
+  <script>
+    const cardNumberInput = document.getElementById("cardNumber");
+    const expiryInput = document.getElementById("expiryDate");
+    const cvvInput = document.getElementById("cvv");
+
+    // Auto format card number
+    cardNumberInput.addEventListener("input", () => {
+      let value = cardNumberInput.value.replace(/\D/g, "").substring(0, 16);
+      let formatted = value.match(/.{1,4}/g)?.join(" ") || "";
+      cardNumberInput.value = formatted;
+    });
+
+    // Auto format expiry date
+    expiryInput.addEventListener("input", () => {
+      let value = expiryInput.value.replace(/\D/g, "").substring(0, 4);
+      if (value.length >= 3) {
+        expiryInput.value = value.substring(0, 2) + "/" + value.substring(2);
+      } else {
+        expiryInput.value = value;
+      }
+    });
+
+    // Form validation
+    document.getElementById("paymentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      // Card validation
+      if (cardNumberInput.value.replace(/\s/g, "").length !== 16) {
+        document.getElementById("cardError").style.display = "block";
+        valid = false;
+      } else {
+        document.getElementById("cardError").style.display = "none";
+      }
+
+      // Expiry validation (MM/YY)
+      const [mm, yy] = expiryInput.value.split("/");
+      if (!mm || !yy || mm < 1 || mm > 12 || yy.length !== 2) {
+        document.getElementById("expiryError").style.display = "block";
+        valid = false;
+      } else {
+        document.getElementById("expiryError").style.display = "none";
+      }
+
+      // CVV validation
+      if (cvvInput.value.length < 3 || cvvInput.value.length > 4) {
+        document.getElementById("cvvError").style.display = "block";
+        valid = false;
+      } else {
+        document.getElementById("cvvError").style.display = "none";
+      }
+
+      if (valid) {
+        alert("Payment successfully completed!");
+        localStorage.removeItem("cart");
+        window.location.href = "cart.html";
+      }
+    });
+  </script>
+</body>
+
+</html>
